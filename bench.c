@@ -17,7 +17,7 @@
 
 #define MAX_RUNS 32
 #define MAX_SAMPLES 256 // amostras por rodada (segundos)
-#define SPIN_BIN "./spin"
+#define SPIN_BIN "./bin/spin"
 
 typedef struct
 {

@@ -8,20 +8,23 @@ else
     LDFLAGS  = -lm
 endif
 
-BIN_DIR = bin
+BIN_DIR ?= ./bin
 
 CFLAGS  = -O2 -Wall -Wextra -std=c11 -pthread
 
-TARGETS = spin bench
+TARGETS = $(BIN_DIR)/spin $(BIN_DIR)/bench
 
 .PHONY: all clean
 
 all: $(TARGETS)
 
-spin: spin.c
-	$(CC) $(CFLAGS) $< -o $(BIN_DIR)/$@ $(LDFLAGS)
+$(BIN_DIR):
+	mkdir -p $(BIN_DIR)
 
-bench: bench.c
+$(BIN_DIR)/spin: spin.c | $(BIN_DIR)
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS)
+
+$(BIN_DIR)/bench: bench.c | $(BIN_DIR)
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS)
 
 clean:
